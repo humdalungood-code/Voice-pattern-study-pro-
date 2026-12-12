@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="A private voice and expression pattern study workspace.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<title>Voice Pattern Study Pro</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">V<span>•</span></div><div><div class="brand-name">VOICE PATTERN <b>STUDY PRO</b></div><div class="brand-sub">RESEARCH & OBSERVATION STUDIO</div></div></div>
+  <div class="top-actions"><span class="privacy"><i></i> LOCAL SESSION</span><button class="icon-btn" id="installBtn" hidden>＋ Install</button></div>
+</header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">LIVE ANALYSIS WORKSPACE</div><h1>Observe patterns.<br><span>Understand the signals.</span></h1><p>Study voice characteristics and visible expression changes during a structured conversation.</p></div>
+ <div class="hero-orbit"><div class="orbit-ring"></div><div class="orbit-core"><div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>VPS</small></div><span class="orbit-dot d1"></span><span class="orbit-dot d2"></span></div>
+</section>
+<div class="notice"><b>Research tool, not a lie detector.</b> Voice pitch, pauses, facial movement and other behavior cannot establish whether a person is telling the truth. Results show observable changes only—not guilt, honesty or deception.</div>
+<section class="control-row">
+ <div class="session-name"><label for="sessionTitle">SESSION NAME</label><input id="sessionTitle" value="New observation session" maxlength="80"></div>
+ <div class="control-buttons"><button class="btn btn-primary" id="startBtn"><span class="rec-dot"></span> Start session</button><button class="btn btn-danger" id="stopBtn" disabled>End session</button></div>
+</section>
+<section class="dashboard">
+ <article class="panel voice-panel">
+  <div class="panel-head"><div><div class="eyebrow">01 / AUDIO INPUT</div><h2>Voice activity</h2></div><span class="status" id="micStatus">STANDBY</span></div>
+  <div class="wave-wrap"><canvas id="waveCanvas" width="900" height="180"></canvas><div class="wave-overlay"><span>LIVE WAVEFORM</span><span id="audioClock">00:00</span></div></div>
+  <div class="metrics">
+   <div class="metric"><span>VOICE LEVEL</span><strong id="levelValue">—</strong><small>relative amplitude</small><div class="meter"><i id="levelBar"></i></div></div>
+   <div class="metric"><span>EST. PITCH</span><strong id="pitchValue">—</strong><small>Hz · voiced segments</small></div>
+   <div class="metric"><span>SPEECH ENERGY</span><strong id="energyValue">—</strong><small>relative signal energy</small></div>
+  </div>
+  <div class="panel-actions"><button class="btn btn-outline" id="micBtn">Enable microphone</button><button class="btn btn-outline" id="speechBtn">Start speech notes</button></div>
+  <p class="helper" id="speechStatus">Speech recognition is ready when supported by your browser. Recognition may use an online browser service.</p>
+  <div class="transcript-head"><span>LIVE SPEECH TRANSCRIPT</span><button class="btn btn-ghost" id="clearTranscriptBtn">Clear</button></div>
+  <div class="transcript-box" id="transcriptBox" aria-live="polite"><span class="transcript-placeholder">Recognized words will appear here while speech recognition is active.</span></div>
+ </article>
+ <article class="panel camera-panel">
+  <div class="panel-head"><div><div class="eyebrow">02 / VISUAL OBSERVATION</div><h2>Camera view</h2></div><span class="status" id="cameraStatus">OFF</span></div>
+  <div class="camera-box"><video id="cameraVideo" playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-symbol">◎</div><b>Camera is off</b><span>Enable only with the subject's permission.</span></div><div class="camera-tag" id="cameraTag">NO VIDEO</div></div>
+  <div class="camera-readout"><div><span>FACE TRACKING</span><b id="faceStatus">Not active</b></div><div><span>OBSERVATION</span><b id="faceNote">No visual data</b></div></div>
+  <div class="panel-actions"><button class="btn btn-outline" id="cameraBtn">Enable camera</button><button class="btn btn-outline" id="flipBtn" disabled>Switch camera</button></div>
+  <p class="helper">Camera preview is not recorded. Face presence detection runs only when the browser provides the FaceDetector API. No identity or emotion is inferred.</p>
+ </article>
+</section>
+<section class="dashboard lower">
+ <article class="panel">
+  <div class="panel-head"><div><div class="eyebrow">03 / BASELINE & COMPARISON</div><h2>Question log</h2></div><span class="status">MANUAL NOTES</span></div>
+  <label class="field-label" for="questionInput">QUESTION OR PROMPT</label><textarea id="questionInput" rows="2" placeholder="Enter a neutral question or prompt..."></textarea>
+  <label class="field-label" for="observationInput">OBSERVATION NOTES</label><textarea id="observationInput" rows="2" placeholder="Describe what you observed without judging truthfulness..."></textarea>
+  <div class="question-actions"><button class="btn btn-outline" id="addNoteBtn">＋ Add to session log</button><button class="btn btn-ghost" id="baselineBtn">Mark as baseline</button></div>
+  <div id="logList" class="log-list"><div class="empty-state">Your question and observation notes will appear here.</div></div>
+ </article>
+ <article class="panel summary-panel">
+  <div class="panel-head"><div><div class="eyebrow">04 / SESSION SUMMARY</div><h2>Study indicators</h2></div><span class="status" id="sessionStatus">NOT STARTED</span></div>
+  <div class="summary-graphic"><div class="summary-ring"><div><strong id="observationsCount">0</strong><small>NOTES</small></div></div><div class="summary-copy"><b>Patterns are context-dependent.</b><p>Compare observations with a person's own baseline. A change may have many explanations, including stress, fatigue, environment or speaking style.</p></div></div>
+  <div class="indicator-list"><div><span>Audio samples collected</span><b id="sampleCount">0</b></div><div><span>Average voice level</span><b id="avgLevel">—</b></div><div><span>Pitch range observed</span><b id="pitchRange">—</b></div><div><span>Baseline notes</span><b id="baselineCount">0</b></div></div>
+  <div class="panel-actions stack"><button class="btn btn-primary" id="saveBtn">Save session locally</button><button class="btn btn-outline" id="exportCsvBtn">Export notes as CSV</button><button class="btn btn-outline" id="reportBtn">Print / Save report PDF</button></div>
+ </article>
+</section>
+<section class="panel" style="margin-top:16px">
+ <div class="panel-head"><div><div class="eyebrow">05 / TEST CONTROLS</div><h2>Live system check</h2></div><span class="status" id="systemStatus">READY</span></div>
+ <div class="system-grid">
+  <div><span>MICROPHONE</span><b id="sysMic">Not enabled</b></div>
+  <div><span>SPEECH RECOGNITION</span><b id="sysSpeech">Not started</b></div>
+  <div><span>CAMERA</span><b id="sysCamera">Not enabled</b></div>
+  <div><span>SESSION</span><b id="sysSession">Not started</b></div>
+ </div>
+ <p class="helper">For a full combined test, start a session, enable the microphone, start speech notes, and enable the camera. These controls run independently and can stay active together.</p>
+</section>
+<section class="panel history-panel">
+ <div class="panel-head"><div><div class="eyebrow">05 / PRIVATE HISTORY</div><h2>Saved sessions</h2></div><button class="btn btn-ghost" id="clearHistoryBtn">Clear history</button></div>
+ <div id="historyList" class="history-list"><div class="empty-state">No saved sessions yet. Sessions are stored in this browser on this device.</div></div>
+</section>
+<footer><span>VOICE PATTERN STUDY PRO · VERSION 1.1</span><span>Designed for consent-based research and learning</span></footer>
+</main>
+</div>
+<script src="app.js"></script>
+</body></html>
