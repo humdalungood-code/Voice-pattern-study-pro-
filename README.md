@@ -1,45 +1,21 @@
-# Voice Pattern Study Pro — Integrated Testing Build 1.1
+# COLD + Voice Studio — Installable Phone & Desktop PWA
 
-This is a fresh standalone PWA project. It does not overwrite your previous version.
+Combines **Voice Pattern Study Pro v1.7** (with enlarged camera fix + live dials) and **COLD Thinking v3** (offline reflection engine + crisis support cards) with the **Amber Dusk**, **Oceanic Teal**, and **Warm Sand** themes.
 
-## All-at-once testing
-1. Start a session.
-2. Tap **Enable microphone** and allow permission.
-3. Tap **Start speech recognition**. Speak clearly; recognized words appear in the transcript and are added to the observation notes.
-4. Tap **Enable camera** and allow permission.
-5. Keep all three running together. The Live system check shows each subsystem's state.
-6. Add questions/observations, mark a baseline, save the session, export notes to CSV, or print/save a report as PDF.
+## Test on Your Phone (with Mic, Camera & Install)
+Phones require **HTTPS** (not a plain `file://` file) to allow microphone/camera permissions and PWA installation:
 
-## Included
-- Microphone waveform, relative voice level, signal energy and rough pitch estimate.
-- Speech-to-text transcript using browser SpeechRecognition when available.
-- Camera preview and front/back camera switching.
-- Face-presence detection only if the browser supports `FaceDetector`. Many mainstream browsers do not expose this API; in that case the camera preview still works and the status says unsupported.
-- Manual question log, baseline tags, local history, CSV and printable report.
-- PWA manifest and service worker for basic offline app-shell caching.
+### Easiest Option — Netlify Drop (no coding)
+1. Unzip `cold-voice-studio-pwa.zip`.
+2. Go to **https://app.netlify.com/drop** on your computer and drag the **unzipped folder** onto the page.
+3. Open the generated `https://...netlify.app` link on your phone:
+   - **Android (Chrome):** Menu `⋮` → **Install app** / **Add to Home screen**.
+   - **iPhone (Safari):** Share button → **Add to Home Screen**.
 
-## Important browser limitations
-- Use Chrome on Android over HTTPS (GitHub Pages) or localhost. Camera/microphone permissions generally do not work from a plain `file://` page.
-- Web Speech Recognition support varies. On some Chrome/Android configurations it uses an online recognition service and needs internet. If unsupported, use the manual notes.
-- Camera and microphone permissions must be granted by the user. The app does not access them secretly.
-- Browser support for FaceDetector is limited. No facial identity recognition or emotion inference is included.
-- This app measures observable acoustic characteristics and transcribes speech. It cannot determine truthfulness, deception, identity, intent or guilt. A change in pitch/volume/pause can have many explanations.
-- Speech recognition may send audio to a browser/provider service. Do not use sensitive conversations without informed consent.
+### Alternative — GitHub Pages
+1. Create a GitHub repository and upload all files inside this folder to the repo root.
+2. Enable **Settings → Pages → Deploy from a branch (`main`, `/ (root)`)**.
+3. Open the HTTPS Pages URL on your phone and install it.
 
-## Publish on GitHub Pages
-1. Create a new GitHub repository named `voice-pattern-study-pro`.
-2. Extract this ZIP.
-3. Upload the files inside the folder to the repository root (not the containing folder and not the ZIP).
-4. Open **Settings → Pages**.
-5. Under Build and deployment, select **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
-6. Open the published HTTPS address in Chrome on your Samsung phone.
-7. Use Chrome menu ⋮ → **Install app** / **Add to Home screen**.
-
-## Test locally with Termux
-```sh
-pkg update
-pkg install python
-cd voice-pattern-study-pro
-python -m http.server 7700
-```
-Open `http://localhost:7700` on the same phone. For PWA install, use HTTPS hosting such as GitHub Pages.
+## Test on Your Computer
+Double-click **`Launch-PWA.bat`** to open it at `http://localhost:8081` with full Service Worker caching and browser install support.

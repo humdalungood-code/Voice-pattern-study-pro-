@@ -1,16 +1,30 @@
 {
-  "name": "Voice Pattern Study Pro",
-  "short_name": "Voice Study",
-  "start_url": "./",
+  "name": "COLD + Voice Studio",
+  "short_name": "COLD+Voice",
+  "description": "Combined Voice Pattern Study Pro v1.7 and COLD Thinking offline reflection studio.",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#07101d",
-  "theme_color": "#08111f",
-  "description": "Consent-based voice recognition and pattern study workspace.",
+  "orientation": "portrait-primary",
+  "background_color": "#141118",
+  "theme_color": "#141118",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

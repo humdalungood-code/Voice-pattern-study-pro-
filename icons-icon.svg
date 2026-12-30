@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="COLD + Voice Studio">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0a45d"/>
+      <stop offset="100%" stop-color="#52c7a4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="#141118"/>
+  <rect x="22" y="22" width="468" height="468" rx="92" fill="none" stroke="#f0a45d" stroke-opacity="0.7" stroke-width="14"/>
+  <path d="M84 256h54l34-88 54 176 50-136 38 96 34-48h76" fill="none" stroke="url(#g)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="424" cy="256" r="20" fill="#52c7a4"/>
+</svg>
